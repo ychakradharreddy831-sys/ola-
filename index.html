@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ola Smart Cab</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8f5;color:#17231d;font-family:'DM Sans',sans-serif}header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#fff;border-bottom:1px solid #e9ede8;position:sticky;top:0;z-index:5}.brand{font:800 32px Manrope;color:#17231d;text-decoration:none;letter-spacing:-2px}.brand span{font-size:12px;color:#c5f36b;margin-left:3px}nav{display:flex;gap:32px}nav a{color:#59645d;text-decoration:none;font-size:14px}.outline{border:1px solid #b8c2b9;background:white;border-radius:9px;padding:12px 18px;font-weight:700;color:#24352a;cursor:pointer}.hero{padding:74px 7% 85px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:#f1f5ed;overflow:hidden}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;color:#658044}.hero h1{font:800 clamp(42px,5.3vw,72px)/1.05 Manrope;letter-spacing:-3px;margin:18px 0}.hero h1 em{font-style:normal;color:#6e923e}.hero p{max-width:470px;color:#647067;line-height:1.8}.pills{display:flex;gap:18px;margin-top:26px;font-size:12px;color:#53634d}.hero-art{height:330px;position:relative;background:#e2ebd8;border-radius:48% 48% 18px 18px;overflow:hidden}.sun{position:absolute;width:140px;height:140px;border-radius:50%;background:#c9e5a1;right:14%;top:30px}.road{position:absolute;bottom:-100px;left:10%;width:80%;height:240px;background:#b6c1b2;transform:rotate(-12deg);border-radius:50%}.car{position:absolute;width:260px;height:105px;background:#c9f16d;border-radius:45px 55px 25px 25px;left:27%;top:43%;transform:rotate(-7deg);box-shadow:0 20px 25px #66775c44}.window{position:absolute;background:#34463a;width:105px;height:45px;left:78px;top:-29px;border-radius:35px 35px 0 0}.wheel{position:absolute;width:45px;height:45px;background:#28342c;border:7px solid #7b887b;border-radius:50%;bottom:-20px}.w1{left:35px}.w2{right:35px}.pin{position:absolute;right:20%;top:25%;background:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#668b3c;font-size:22px;box-shadow:0 8px 25px #0001}.booking,.features,.history,.assistant{padding:76px 7%}.booking{background:#fff}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.section-heading h2,.features h2,.history h2,.assistant h2{font:800 34px Manrope;letter-spacing:-1.2px;margin:8px 0}.demo{font-size:10px;letter-spacing:1px;color:#79915d;background:#f1f6e9;padding:9px 12px;border-radius:20px}.booking-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fields label{font-size:12px;font-weight:700;color:#536057}.fields input,.chat input{display:block;width:100%;margin-top:8px;padding:15px;border:1px solid #e0e6df;border-radius:9px;font:14px 'DM Sans';outline:none}.fields input:focus,.chat input:focus{border-color:#8eae60}.wide{grid-column:span 2}.cab-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px;margin:25px 0}.cab{position:relative;border:1px solid #e2e7e0;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:5px;cursor:pointer}.cab input{position:absolute;opacity:0}.cab.selected{border:1.5px solid #8bab58;background:#f7faef}.cab-icon{font-size:23px}.cab b{font-size:13px}.cab small{font-size:11px;color:#778178}.fare-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0ec;padding:18px 0}.fare-row small{display:block;color:#7a857c;font-size:12px}.fare-row strong{font:800 27px Manrope}.primary{background:#c7f16c;border:0;border-radius:9px;padding:15px 20px;font-weight:800;color:#20301a;cursor:pointer}.primary span{margin-left:20px}.booking form>.primary{width:100%}.fine{font-size:11px;color:#89918a}.booking-aside{background:#f6f8f4;border-radius:15px;padding:18px}.map-card{height:210px;position:relative;overflow:hidden;border-radius:10px;background:#e5ecdf}.map-grid{position:absolute;inset:0;background:linear-gradient(30deg,transparent 46%,#cbd7c4 47%,#cbd7c4 49%,transparent 50%),linear-gradient(120deg,transparent 46%,#cbd7c4 47%,#cbd7c4 49%,transparent 50%);background-size:60px 60px}.route{position:absolute;width:180px;height:100px;border:3px dashed #86a65a;border-color:#86a65a transparent transparent #86a65a;border-radius:50%;left:25%;top:28%;transform:rotate(20deg)}.map-pin{position:absolute;color:#678e3d;font-size:25px}.p1{left:25%;top:30%}.p2{right:24%;bottom:25%;color:#344a35}.map-label{position:absolute;font-size:9px;font-weight:800;letter-spacing:1px;background:white;padding:5px 7px;border-radius:4px}.l1{left:12%;top:22%}.l2{right:12%;bottom:17%}.booking-aside h3{font:700 18px Manrope;margin:22px 0 8px}.booking-aside p{font-size:12px;color:#758076;line-height:1.7}.trust{font-size:12px;padding:11px 0;border-top:1px solid #e6ebe3;color:#4b584c}.trust span{color:#8aa56a;margin-right:12px}.features{background:#f3f6ef}.features h2{margin:12px 0 30px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-grid article{background:#fff;border-radius:13px;padding:25px}.feature-icon{width:42px;height:42px;background:#eff6e4;border-radius:12px;display:grid;place-items:center;font-size:21px;color:#688d3e}.feature-grid h3{font:700 17px Manrope}.feature-grid p{font-size:13px;color:#758076;line-height:1.6}.history{background:#fff}.history>div:first-child{margin-bottom:22px}.ride-list{display:grid;gap:10px}.ride{display:flex;justify-content:space-between;gap:20px;padding:17px;border:1px solid #e8ece7;border-radius:10px;font-size:13px}.ride small{display:block;color:#7b857c;margin-top:5px}.assistant{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:#eaf1e3}.assistant p{color:#697765;line-height:1.7}.chat{background:white;padding:16px;border-radius:13px}.chatlog{height:130px;overflow:auto;font-size:13px}.bot{background:#f2f6ed;padding:10px;border-radius:8px}.chat form{display:flex;gap:8px}.chat input{margin:0}.chat .primary{padding:12px 18px}#notice{margin-top:16px;font-size:13px;color:#567a31}footer{padding:28px 7%;display:flex;align-items:center;justify-content:space-between;background:#17231d;color:#b6c0b6}footer .brand{color:white;font-size:25px}footer p{font-size:11px}@media(max-width:760px){header{padding:0 5%;height:70px}nav{display:none}.hero{grid-template-columns:1fr;padding:50px 6%;gap:25px}.hero-art{height:250px}.booking,.features,.history,.assistant{padding:50px 6%}.booking-grid,.assistant{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.feature-grid{grid-template-columns:1fr}.section-heading h2,.features h2,.history h2,.assistant h2{font-size:28px}.booking-aside{margin-top:5px}.cab{padding:10px}.ride{flex-direction:column;gap:8px}}
+/* ===== Maps, locations & waiting-for-captain ===== */
+[hidden]{display:none!important}
+.fields label.loc{position:relative}
+.fields label.loc.active input{border-color:#8eae60;box-shadow:0 0 0 3px #c7f16c55}
+.locate{display:block;margin-top:8px;background:none;border:0;padding:0;font:600 12px 'DM Sans';color:#5b7f31;cursor:pointer}
+.locate:hover{text-decoration:underline}
+.suggest{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #dfe6dc;border-radius:10px;box-shadow:0 14px 30px #1f2e2118;z-index:20;max-height:260px;overflow:auto}
+.suggest button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;font:600 13px 'DM Sans';color:#1d2b21;cursor:pointer;border-bottom:1px solid #f0f3ee}
+.suggest button:hover{background:#f4f8ec}
+.suggest small{display:block;font-weight:400;font-size:11px;color:#7b857c;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suggest p{margin:0;padding:12px 14px;font-size:12px;color:#7b857c}
+.route-info{margin-top:18px;padding:11px 14px;background:#f4f8ec;border-radius:9px;font-size:13px;color:#3f5a22}
+
+#map{height:340px;position:relative;z-index:0;isolation:isolate}
+.map-hint{margin:10px 2px 0;font-size:12px;color:#5d6a5f}
+.map-dot{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 4px 10px #0004;font:800 12px Manrope;color:#fff}
+.map-dot{background:#4f7a24}
+.map-dot.pin-drop{background:#1f2e21}
+.map-dot.pin-captain{background:#fff;border-radius:50%;transform:none;font-size:17px;border:3px solid #c7f16c}
+.map-dot.pin-pickup,.map-dot.pin-drop{line-height:1}
+.map-dot.pin-pickup::after,.map-dot.pin-drop::after{content:none}
+.map-dot.pin-pickup,.map-dot.pin-drop{font-size:0}
+.map-dot.pin-pickup::before,.map-dot.pin-drop::before{font-size:12px;transform:rotate(45deg);color:#fff;font-weight:800}
+.map-dot.pin-pickup::before{content:'A'}
+.map-dot.pin-drop::before{content:'B'}
+
+.tracking{background:#f6f8f4;border:1px solid #e6ebe3;border-radius:16px;padding:28px;text-align:center}
+.tracking h3{font:800 26px Manrope;letter-spacing:-.8px;margin:8px 0}
+.tracking>p{font-size:14px;color:#647067;line-height:1.7;max-width:420px;margin:0 auto 22px}
+.radar{position:relative;width:130px;height:130px;margin:0 auto 14px;display:grid;place-items:center}
+.radar span{position:absolute;inset:0;border-radius:50%;border:2px solid #8bab58;opacity:0}
+.radar.searching span{animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.radar.searching span:nth-child(2){animation-delay:.8s}
+.radar.searching span:nth-child(3){animation-delay:1.6s}
+.radar-car{position:relative;width:64px;height:64px;border-radius:50%;background:#c7f16c;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 20px #66775c44}
+.radar.searching .radar-car{animation:bob 1.2s ease-in-out infinite}
+.radar.found .radar-car{background:#8bab58}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.captain-card{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #e3e9df;border-radius:12px;padding:14px 16px;margin:0 auto 16px;max-width:460px}
+.captain-card b{display:block;font-size:15px}
+.captain-card small{display:block;color:#7b857c;font-size:12px;margin-top:3px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#c7f16c;display:grid;place-items:center;font:800 19px Manrope;color:#2a3d1a}
+.otp{margin-left:auto;text-align:right}
+.otp b{font:800 22px Manrope;letter-spacing:4px}
+.trip-summary{text-align:left;background:#fff;border:1px solid #e3e9df;border-radius:12px;padding:6px 16px;margin:0 auto 18px;max-width:460px}
+.trip-summary>div{padding:11px 0;border-bottom:1px solid #eef1ec}
+.trip-summary>div:last-child{border:0}
+.trip-summary small{display:block;font-size:11px;color:#7b857c;margin-bottom:3px}
+.trip-summary b{font-size:13px}
+.sum-row{display:flex;justify-content:space-between}
+.status{display:inline-block;padding:3px 8px;border-radius:12px;background:#eef2ea;color:#5a665c;font-weight:700;margin-top:6px}
+.status.waiting-for-captain{background:#fff3d6;color:#8a6410}
+.status.captain-assigned{background:#e2f4cf;color:#3f6a16}
+.status.cancelled{background:#fde5e2;color:#a2362b}
+@media(max-width:760px){#map{height:300px}.tracking{padding:22px 16px}}
+
+/* ===== Login / sign-up ===== */
+.head-actions,#authBox{display:flex;align-items:center;gap:12px}
+.head-actions .primary{padding:12px 18px}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#24352a}
+.avatar.sm{width:30px;height:30px;font-size:13px}
+.fields input[readonly]{background:#f4f7f1;color:#4b584c}
+.modal{position:fixed;inset:0;z-index:100;background:#17231d99;display:grid;place-items:center;padding:20px;backdrop-filter:blur(2px)}
+.modal-card{position:relative;width:100%;max-width:400px;background:#fff;border-radius:18px;padding:30px 28px 22px;box-shadow:0 30px 70px #0004}
+.modal-card h3{font:800 25px Manrope;letter-spacing:-.8px;margin:8px 0 18px}
+.modal-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px;line-height:1;color:#7b857c;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5ed;padding:4px;border-radius:10px;margin-bottom:18px}
+.tab{border:0;background:none;padding:10px;border-radius:8px;font:700 13px 'DM Sans';color:#647067;cursor:pointer}
+.tab.active{background:#fff;color:#1d2b21;box-shadow:0 2px 6px #0001}
+#authForm label{display:block;font-size:12px;font-weight:700;color:#536057;margin-bottom:14px}
+#authForm input{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid #e0e6df;border-radius:9px;font:14px 'DM Sans';outline:none}
+#authForm input:focus{border-color:#8eae60}
+#authForm .primary{width:100%;margin-top:4px}
+#authForm .primary:disabled{opacity:.6;cursor:wait}
+.auth-error{min-height:18px;font-size:12px;color:#b03a2e;margin:-4px 0 8px}
+.history a{color:#5b7f31;font-weight:700}
+@media(max-width:760px){.user-chip span:not(.avatar){display:none}.head-actions{gap:8px}.head-actions .outline,.head-actions .primary{padding:10px 12px;font-size:13px}}
+
+.dots::after{content:'...';display:inline-block;width:0;overflow:hidden;vertical-align:bottom;animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{to{width:1.1em}}
+
+</style></head>
+<body><header><a class="brand" href="/">ola<span>●</span></a><nav><a href="#book">Book a ride</a><a href="#features">Why ride</a><a href="#history">Ride history</a></nav><div class="head-actions"><div id="authBox"><button type="button" class="outline" id="openLogin">Log in</button></div><button class="primary" onclick="document.querySelector('#book').scrollIntoView({behavior:'smooth'})">Book now</button></div></header>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow">YOUR CITY. YOUR RIDE.</div><h1>Move easy.<br><em>Go anywhere.</em></h1><p>Book a cab in a few simple steps. Choose your ride, see a demo estimate and keep track of your bookings.</p><div class="pills"><span>✓ Easy booking</span><span>✓ Ride choices</span><span>✓ Fare estimate</span></div></div><div class="hero-art"><div class="sun"></div><div class="road"></div><div class="car"><div class="window"></div><div class="wheel w1"></div><div class="wheel w2"></div></div><div class="pin">↗</div></div></section>
+<section id="book" class="booking"><div class="section-heading"><div><div class="eyebrow">LET'S GET YOU THERE</div><h2>Book your ride</h2></div><span class="demo">DEMO BOOKING</span></div><div class="booking-grid"><form id="bookingForm"><div class="fields"><label>Your name<input name="name" placeholder="Enter full name" required></label><label>Mobile number<input name="phone" placeholder="10-digit number" inputmode="tel" required></label><label class="wide loc" id="pickupWrap">Pickup location<input name="pickup" id="pickup" placeholder="Search a place or tap the map" autocomplete="off" required><button type="button" class="locate" id="useLocation">📍 Use my current location</button><div class="suggest" hidden></div></label><label class="wide loc" id="dropWrap">Drop location<input name="dropoff" id="dropoff" placeholder="Search a place or tap the map" autocomplete="off" required><div class="suggest" hidden></div></label></div><div class="cab-options"><label class="cab"><input type="radio" name="cab" value="Bike"><span class="cab-icon">🏍️</span><b>Bike</b><small>Fastest &amp; cheapest</small></label><label class="cab"><input type="radio" name="cab" value="Auto"><span class="cab-icon">🛺</span><b>Auto</b><small>Budget friendly</small></label><label class="cab selected"><input type="radio" name="cab" value="Mini" checked><span class="cab-icon">🚕</span><b>Mini</b><small>Everyday rides</small></label><label class="cab"><input type="radio" name="cab" value="Sedan"><span class="cab-icon">🚘</span><b>Sedan</b><small>More comfort</small></label><label class="cab"><input type="radio" name="cab" value="SUV"><span class="cab-icon">🚙</span><b>SUV</b><small>Extra space</small></label></div><div id="routeInfo" class="route-info" hidden></div><div class="fare-row"><div><small>Estimated fare</small><strong id="fare">₹ —</strong></div><button type="button" class="outline" id="estimate">Get estimate</button></div><button class="primary" type="submit">Confirm demo booking <span>→</span></button><p class="fine">Estimate is illustrative; no real cab will be dispatched.</p></form><div id="tracking" class="tracking" hidden>
+<div class="radar" id="radar"><span></span><span></span><span></span><div class="radar-car">🚕</div></div>
+<div class="eyebrow" id="trackStep">BOOKING #<span id="trackId"></span></div>
+<h3 id="trackTitle" class="dots">Waiting for captain</h3>
+<p id="trackSub">Looking for a captain near your pickup point. This usually takes under a minute.</p>
+<div class="captain-card" id="captainCard" hidden><div class="avatar" id="capAvatar">R</div><div><b id="capName"></b><small id="capCar"></small></div><div class="otp"><small>Ride OTP</small><b id="capOtp"></b></div></div>
+<div class="trip-summary"><div><small>Pickup</small><b id="sumPickup"></b></div><div><small>Drop</small><b id="sumDrop"></b></div><div class="sum-row"><span><small>Fare</small><b id="sumFare"></b></span><span><small>Ride</small><b id="sumCab"></b></span></div></div>
+<button type="button" class="outline" id="cancelRide">Cancel ride</button>
+<button type="button" class="primary" id="newRide" hidden>Book another ride</button>
+</div><aside class="booking-aside"><div id="map" class="map-card"></div><p class="map-hint" id="mapHint">Tap the map to set your <b>pickup</b>.</p><h3>Your trip, made simple</h3><p>Enter your locations and select the ride that suits you. This prototype saves bookings in a local database.</p><div class="trust"><span>01</span> Choose your locations</div><div class="trust"><span>02</span> Pick a bike, auto or cab</div><div class="trust"><span>03</span> Confirm your booking</div></aside></div><div id="notice" role="status"></div></section>
+<section id="features" class="features"><div class="eyebrow">MADE FOR EVERYDAY TRAVEL</div><h2>A smoother way to get around</h2><div class="feature-grid"><article><div class="feature-icon">⌁</div><h3>Simple booking</h3><p>A clean flow from pickup to confirmation.</p></article><article><div class="feature-icon">₹</div><h3>Fare preview</h3><p>See an illustrative estimate before booking.</p></article><article><div class="feature-icon">✦</div><h3>Ride assistant</h3><p>Get quick answers about the demo service.</p></article></div></section>
+<section id="history" class="history"><div><div class="eyebrow">YOUR RECENT DEMO TRIPS</div><h2>Ride history</h2></div><div id="rides" class="ride-list">Loading bookings…</div></section>
+<section class="assistant"><div><div class="eyebrow">NEED A HAND?</div><h2>Ask the ride assistant</h2><p>Questions about booking or fare estimates? Ask away.</p></div><div class="chat"><div id="chatlog" class="chatlog"><p class="bot">Hi! I can help with booking, cab types and demo fares.</p></div><form id="chatform"><input id="question" placeholder="Ask a question…" required><button class="primary">Send</button></form></div></section></main><footer><a class="brand" href="/">ola<span>●</span></a><p>Student project prototype · Not affiliated with Ola</p></footer><div id="authModal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<button type="button" class="modal-close" id="authClose" aria-label="Close">×</button>
+<div class="eyebrow">WELCOME TO OLA</div><h3 id="authTitle">Log in to book</h3>
+<div class="tabs"><button type="button" class="tab active" data-tab="login">Log in</button><button type="button" class="tab" data-tab="register">Create account</button></div>
+<form id="authForm" autocomplete="on">
+<label id="authNameWrap" hidden>Your name<input name="name" id="authName" placeholder="Enter full name" autocomplete="name"></label>
+<label>Mobile number<input name="phone" id="authPhone" placeholder="10-digit number" inputmode="tel" autocomplete="tel" required></label>
+<label>Password<input name="password" id="authPass" type="password" placeholder="At least 6 characters" autocomplete="current-password" required></label>
+<div id="authError" class="auth-error" role="alert"></div>
+<button class="primary" type="submit" id="authSubmit">Log in</button>
+</form><p class="fine">Demo accounts are saved only in this browser.</p></div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+/* ============================================================
+   In-browser "server": replaces the Flask backend so this page
+   works with no Python. Accounts and rides live in localStorage.
+   (Demo only - never store real passwords this way.)
+   ============================================================ */
+(() => {
+  const realFetch = window.fetch.bind(window);
+  const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+  const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const json = (body, status = 200) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json'}});
+
+  const WAITING = 'Waiting for Captain', ASSIGNED = 'Captain Assigned', CANCELLED = 'Cancelled';
+  const ASSIGN_AFTER_SECONDS = 15;   // demo: a captain "accepts" after this long
+  const CAPTAINS = [['Ravi Kumar','TN 01 AB 1234'],['Senthil Murugan','TN 07 CD 5821'],['Arun Prakash','TN 09 EF 4410'],['Karthik Raja','TN 02 GH 7765'],['Mohammed Imran','TN 11 JK 3092']];
+
+  async function hash(text) {
+    if (window.crypto && crypto.subtle) {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 5381; for (const c of text) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return 'x' + h;   // fallback
+  }
+  const num = v => { const f = parseFloat(v); return Number.isFinite(f) ? f : null; };
+  function haversine(a, b, c, d) {
+    const R = 6371, rad = x => x * Math.PI / 180, dp = rad(c - a), dl = rad(d - b);
+    const h = Math.sin(dp / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(dl / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function distanceKm(d) {
+    const [pl, pg, dl, dg] = ['pickup_lat','pickup_lng','drop_lat','drop_lng'].map(k => num(d[k]));
+    if ([pl, pg, dl, dg].every(v => v !== null)) {
+      const straight = haversine(pl, pg, dl, dg), road = num(d.distance_km);
+      if (road !== null && road >= straight * 0.9 && road <= Math.max(straight * 4, 5)) return Math.max(2, road);
+      return Math.max(2, straight * 1.3);
+    }
+    return Math.max(3, Math.abs((d.pickup || '').length - (d.dropoff || '').length) * 1.7 + 5);
+  }
+  // [base fare, per-km rate] in Rs for each vehicle
+  const VEHICLES = {Bike: [25, 8], Auto: [30, 11], Mini: [45, 14], Sedan: [45, 18], SUV: [45, 24]};
+  const estimate = d => { const [base, rate] = VEHICLES[d.cab] || VEHICLES.Mini; return base + distanceKm(d) * rate; };
+  const stamp = t => { const p = n => String(n).padStart(2, '0'), x = new Date(t);
+    return `${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())} ${p(x.getHours())}:${p(x.getMinutes())}:${p(x.getSeconds())}`; };
+  const me = () => { const id = read('ola_session', null); return id ? read('ola_users', []).find(u => u.id === id) || null : null; };
+  const publicRide = r => { const {phone, user_id, createdAt, ...rest} = r; return rest; };
+
+  const routes = {
+    async register(d) {
+      const name = (d.name || '').trim(), phone = (d.phone || '').replace(/\D/g, ''), pw = d.password || '';
+      if (name.length < 2) return json({error: 'Please enter your name.'}, 400);
+      if (phone.length !== 10) return json({error: 'Enter a 10-digit mobile number.'}, 400);
+      if (pw.length < 6) return json({error: 'Password must be at least 6 characters.'}, 400);
+      const users = read('ola_users', []);
+      if (users.some(u => u.phone === phone)) return json({error: 'This mobile number is already registered. Please log in.'}, 409);
+      const u = {id: Date.now(), name, phone, hash: await hash(pw)};
+      users.push(u); write('ola_users', users); write('ola_session', u.id);
+      return json({user: {id: u.id, name, phone}});
+    },
+    async login(d) {
+      const phone = (d.phone || '').replace(/\D/g, ''), u = read('ola_users', []).find(x => x.phone === phone);
+      if (!u || u.hash !== await hash(d.password || '')) return json({error: 'Wrong mobile number or password.'}, 401);
+      write('ola_session', u.id);
+      return json({user: {id: u.id, name: u.name, phone: u.phone}});
+    },
+    async logout() { localStorage.removeItem('ola_session'); return json({ok: true}); },
+    async me() { const u = me(); return json({user: u ? {id: u.id, name: u.name, phone: u.phone} : null}); },
+    async book(d) {
+      const u = me(); if (!u) return json({error: 'Please log in first.'}, 401);
+      if (!['pickup', 'dropoff', 'cab'].every(k => d[k])) return json({error: 'Please complete all fields.'}, 400);
+      if (!VEHICLES[d.cab]) return json({error: 'Please choose a valid vehicle.'}, 400);
+      const rides = read('ola_rides', []), now = Date.now(), fare = estimate(d);
+      const r = {id: (rides.reduce((m, x) => Math.max(m, x.id), 0)) + 1, user_id: u.id, name: u.name, phone: u.phone,
+        pickup: d.pickup, dropoff: d.dropoff, cab: d.cab, fare, status: WAITING, created: stamp(now), createdAt: now,
+        pickup_lat: num(d.pickup_lat), pickup_lng: num(d.pickup_lng), drop_lat: num(d.drop_lat), drop_lng: num(d.drop_lng),
+        distance_km: distanceKm(d), captain: null, plate: null, otp: null};
+      rides.push(r); write('ola_rides', rides);
+      return json({id: r.id, fare: Math.round(fare * 100) / 100, status: WAITING, message: 'Your demo ride is booked!'});
+    },
+    async rideStatus(id) {
+      const u = me(); if (!u) return json({error: 'Please log in first.'}, 401);
+      const rides = read('ola_rides', []), r = rides.find(x => x.id === id);
+      if (!r || r.user_id !== u.id) return json({error: 'Ride not found.'}, 404);
+      const age = (Date.now() - r.createdAt) / 1000;
+      if (r.status === WAITING && age >= ASSIGN_AFTER_SECONDS) {
+        const [name, plate] = CAPTAINS[Math.floor(Math.random() * CAPTAINS.length)];
+        Object.assign(r, {status: ASSIGNED, captain: name, plate, otp: String(Math.floor(Math.random() * 10000)).padStart(4, '0')});
+        write('ola_rides', rides);
+      }
+      return json({...publicRide(r), age});
+    },
+    async cancel(id) {
+      const u = me(); if (!u) return json({error: 'Please log in first.'}, 401);
+      const rides = read('ola_rides', []), r = rides.find(x => x.id === id && x.user_id === u.id);
+      if (r && (r.status === WAITING || r.status === ASSIGNED)) { r.status = CANCELLED; write('ola_rides', rides); }
+      return json({id, status: CANCELLED});
+    },
+    async rides() {
+      const u = me(); if (!u) return json({error: 'Please log in first.'}, 401);
+      return json(read('ola_rides', []).filter(r => r.user_id === u.id).sort((a, b) => b.id - a.id).slice(0, 30).map(publicRide));
+    },
+    async estimate(d) { return json({fare: Math.round(estimate(d) * 100) / 100}); },
+    async assistant(d) {
+      const q = (d.message || '').toLowerCase(); let a;
+      if (q.includes('fare') || q.includes('price')) a = "Pick your pickup and drop on the map (or type them), choose a vehicle (bike, auto, mini, sedan or SUV) and you'll see a demo fare estimate.";
+      else if (q.includes('cancel')) a = "While you're waiting for a captain you can press 'Cancel ride' on the booking panel.";
+      else if (q.includes('bike') || q.includes('auto') || q.includes('vehicle')) a = 'You can choose Bike, Auto, Mini, Sedan or SUV. Bike and Auto are the cheapest options for short trips.';
+      else if (q.includes('captain') || q.includes('driver') || q.includes('wait')) a = "After you book, you'll see 'Waiting for captain' while we search for a nearby captain. In this demo one is assigned after a few seconds.";
+      else if (q.includes('ola')) a = 'Ola is a mobility platform. This project demonstrates cab selection, map-based locations, estimated fares and booking records.';
+      else a = 'I can help with cab types, demo fare estimates and how to book. Try asking: “How is fare estimated?”';
+      return json({reply: a});
+    },
+  };
+
+  function route(path, method, body) {
+    let m;
+    if (method === 'POST') {
+      if (path === '/register') return routes.register(body);
+      if (path === '/login') return routes.login(body);
+      if (path === '/logout') return routes.logout();
+      if (path === '/book') return routes.book(body);
+      if (path === '/estimate') return routes.estimate(body);
+      if (path === '/assistant') return routes.assistant(body);
+      if ((m = path.match(/^\/ride\/(\d+)\/cancel$/))) return routes.cancel(+m[1]);
+    } else {
+      if (path === '/me') return routes.me();
+      if (path === '/rides') return routes.rides();
+      if ((m = path.match(/^\/ride\/(\d+)$/))) return routes.rideStatus(+m[1]);
+    }
+    return null;
+  }
+
+  // Only relative URLs ("/book", "/rides"...) are handled here; map tiles, search and routing still use the real network.
+  window.fetch = (url, opts = {}) => {
+    if (typeof url === 'string' && url.startsWith('/')) {
+      let body = {}; try { body = opts.body ? JSON.parse(opts.body) : {}; } catch {}
+      const res = route(url.split('?')[0], (opts.method || 'GET').toUpperCase(), body);
+      if (res) return res;
+    }
+    return realFetch(url, opts);
+  };
+  window.__olaLocalApi = true;
+})();
+
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#bookingForm'), notice = $('#notice'), fare = $('#fare');
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post = (url, body) => fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})});
+
+/* ---------- login / sign-up ---------- */
+let me = null, authMode = 'login';
+const modal = $('#authModal'), authForm = $('#authForm'), authError = $('#authError');
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === mode));
+  $('#authNameWrap').hidden = mode === 'login'; $('#authName').required = mode === 'register';
+  $('#authTitle').textContent = mode === 'login' ? 'Log in to book' : 'Create your account';
+  $('#authSubmit').textContent = mode === 'login' ? 'Log in' : 'Create account';
+  $('#authPass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+  authError.textContent = '';
+}
+function openAuth(mode = 'login') { setAuthMode(mode); modal.hidden = false; setTimeout(() => (mode === 'login' ? $('#authPhone') : $('#authName')).focus(), 50); }
+function closeAuth() { modal.hidden = true; authForm.reset(); authError.textContent = ''; }
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => setAuthMode(t.dataset.tab));
+$('#authClose').onclick = closeAuth;
+modal.addEventListener('mousedown', e => { if (e.target === modal) closeAuth(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeAuth(); });
+
+function renderAuth() {
+  const box = $('#authBox');
+  if (me) {
+    box.innerHTML = `<span class="user-chip"><span class="avatar sm">${escapeHtml(me.name[0].toUpperCase())}</span>${escapeHtml(me.name.split(' ')[0])}</span><button type="button" class="outline" id="logoutBtn">Log out</button>`;
+    $('#logoutBtn').onclick = logout;
+    // booking uses the account's details
+    form.elements.name.value = me.name; form.elements.phone.value = me.phone;
+    form.elements.name.readOnly = form.elements.phone.readOnly = true;
+  } else {
+    box.innerHTML = '<button type="button" class="outline" id="openLogin">Log in</button>';
+    $('#openLogin').onclick = () => openAuth('login');
+    form.elements.name.readOnly = form.elements.phone.readOnly = false;
+    form.elements.name.value = form.elements.phone.value = '';
+  }
+}
+
+authForm.onsubmit = async e => {
+  e.preventDefault(); authError.textContent = '';
+  const btn = $('#authSubmit'); btn.disabled = true;
+  try {
+    const r = await post(authMode === 'login' ? '/login' : '/register', Object.fromEntries(new FormData(authForm)));
+    const x = await r.json();
+    if (!r.ok) { authError.textContent = x.error || 'Something went wrong.'; return; }
+    me = x.user; closeAuth(); renderAuth(); notice.textContent = `Welcome, ${me.name}!`;
+    loadRides(); resumeRide();
+  } catch { authError.textContent = 'Could not reach the server. Try again.'; }
+  finally { btn.disabled = false; }
+};
+
+async function logout() {
+  await post('/logout');
+  me = null; stopTracking(); trackedRide = null;
+  try { localStorage.removeItem(ACTIVE_KEY); } catch {}
+  ['pickup', 'dropoff'].forEach(clearPoint);
+  FIELDS.pickup.input.value = FIELDS.dropoff.input.value = '';
+  $('#newRide').hidden = true; showTracking(false); setActive('pickup');
+  renderAuth(); loadRides(); notice.textContent = 'You have been logged out.';
+}
+
+/* ---------- cab selection ---------- */
+document.querySelectorAll('.cab input').forEach(r => r.addEventListener('change', () => {
+  document.querySelectorAll('.cab').forEach(c => c.classList.remove('selected'));
+  r.closest('.cab').classList.add('selected');
+  if (pts.pickup && pts.dropoff) getEstimate();
+}));
+
+/* ---------- map (Leaflet + OpenStreetMap) ---------- */
+const FIELDS = {pickup: {input: $('#pickup'), wrap: $('#pickupWrap'), label: 'Pickup', cls: 'pin-pickup'},
+                dropoff: {input: $('#dropoff'), wrap: $('#dropWrap'), label: 'Drop', cls: 'pin-drop'}};
+const pts = {pickup: null, dropoff: null};
+const markers = {};
+let routeLine = null, routeKm = null, activeField = 'pickup', trackedRide = null;
+
+const map = L.map('map', {zoomControl: true}).setView([13.0827, 80.2707], 12);   // Chennai
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+const dot = (cls, text) => L.divIcon({className: '', html: `<div class="map-dot ${cls}">${text || ''}</div>`, iconSize: [30, 30], iconAnchor: [15, 15]});
+
+function setActive(field) {
+  activeField = field;
+  Object.entries(FIELDS).forEach(([k, f]) => f.wrap.classList.toggle('active', k === field));
+  $('#mapHint').innerHTML = `Tap the map to set your <b>${field === 'pickup' ? 'pickup' : 'drop'}</b> location.`;
+}
+Object.entries(FIELDS).forEach(([k, f]) => f.input.addEventListener('focus', () => setActive(k)));
+setActive('pickup');
+
+function shortName(r) {
+  const parts = (r.display_name || '').split(',').map(x => x.trim());
+  return parts.slice(0, 3).join(', ') || `${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}`;
+}
+async function reverse(lat, lng) {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+    return shortName(await r.json());
+  } catch { return `${lat.toFixed(4)}, ${lng.toFixed(4)}`; }
+}
+
+function setPoint(field, lat, lng, label, {fit = true} = {}) {
+  pts[field] = {lat, lng};
+  if (label) FIELDS[field].input.value = label;
+  if (markers[field]) markers[field].setLatLng([lat, lng]);
+  else {
+    markers[field] = L.marker([lat, lng], {icon: dot(FIELDS[field].cls, field === 'pickup' ? 'A' : 'B'), draggable: !trackedRide}).addTo(map);
+    markers[field].on('dragend', async e => {
+      const p = e.target.getLatLng();
+      setPoint(field, p.lat, p.lng, await reverse(p.lat, p.lng), {fit: false});
+    });
+  }
+  if (fit && !(pts.pickup && pts.dropoff)) map.setView([lat, lng], Math.max(map.getZoom(), 15));
+  updateRoute();
+}
+function clearPoint(field) {
+  pts[field] = null;
+  if (markers[field]) { map.removeLayer(markers[field]); delete markers[field]; }
+  clearRoute();
+}
+function clearRoute() {
+  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+  routeKm = null; $('#routeInfo').hidden = true; fare.textContent = '₹ —';
+}
+
+map.on('click', async e => {
+  if (trackedRide) return;
+  const f = activeField;
+  setPoint(f, e.latlng.lat, e.latlng.lng, 'Locating…', {fit: false});
+  const name = await reverse(e.latlng.lat, e.latlng.lng);
+  FIELDS[f].input.value = name;
+  if (f === 'pickup' && !pts.dropoff) { setActive('dropoff'); }
+});
+
+$('#useLocation').onclick = () => {
+  if (!navigator.geolocation) { notice.textContent = 'Your browser does not support location access.'; return; }
+  const btn = $('#useLocation'); btn.textContent = '📍 Locating…';
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const {latitude: lat, longitude: lng} = pos.coords;
+    setPoint('pickup', lat, lng, 'Locating…');
+    FIELDS.pickup.input.value = await reverse(lat, lng);
+    btn.textContent = '📍 Use my current location';
+    setActive('dropoff'); FIELDS.dropoff.input.focus();
+  }, () => {
+    btn.textContent = '📍 Use my current location';
+    notice.textContent = 'Could not get your location. Allow location access, or search / tap the map instead.';
+  }, {enableHighAccuracy: true, timeout: 10000});
+};
+
+/* ---------- place search (OpenStreetMap Nominatim) ---------- */
+async function geocode(q, limit = 5) {
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=${limit}&countrycodes=in&q=${encodeURIComponent(q)}`);
+  return r.json();
+}
+Object.entries(FIELDS).forEach(([field, f]) => {
+  const box = f.wrap.querySelector('.suggest'); let timer;
+  f.input.addEventListener('input', () => {
+    if (pts[field]) clearPoint(field);
+    clearTimeout(timer);
+    const q = f.input.value.trim();
+    if (q.length < 3) { box.hidden = true; return; }
+    timer = setTimeout(async () => {               // debounce: Nominatim allows ~1 request/second
+      try {
+        const res = await geocode(q);
+        box.innerHTML = res.length ? res.map((r, i) => `<button type="button" data-i="${i}">${escapeHtml(shortName(r))}<small>${escapeHtml(r.display_name)}</small></button>`).join('')
+                                   : '<p>No places found</p>';
+        box.hidden = false;
+        box.onmousedown = e => {
+          const b = e.target.closest('button'); if (!b) return;
+          e.preventDefault();
+          const r = res[+b.dataset.i];
+          setPoint(field, +r.lat, +r.lon, shortName(r)); box.hidden = true;
+          if (field === 'pickup' && !pts.dropoff) { setActive('dropoff'); f.input.blur(); FIELDS.dropoff.input.focus(); }
+        };
+      } catch { box.hidden = true; }
+    }, 600);
+  });
+  f.input.addEventListener('blur', () => setTimeout(() => box.hidden = true, 150));
+});
+
+/* ---------- route + fare ---------- */
+let routeToken = 0;
+async function updateRoute() {
+  if (!(pts.pickup && pts.dropoff)) return;
+  const token = ++routeToken, a = pts.pickup, b = pts.dropoff;
+  let coords = [[a.lat, a.lng], [b.lat, b.lng]], km = null, mins = null;
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (j.routes && j.routes[0]) {
+      coords = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+      km = j.routes[0].distance / 1000; mins = Math.round(j.routes[0].duration / 60);
+    }
+  } catch { /* fall back to a straight line */ }
+  if (token !== routeToken || !(pts.pickup && pts.dropoff)) return;
+  if (routeLine) map.removeLayer(routeLine);
+  routeLine = L.polyline(coords, {color: '#4f7a24', weight: 5, opacity: .85, dashArray: km ? null : '8 8'}).addTo(map);
+  map.fitBounds(routeLine.getBounds(), {padding: [40, 40]});
+  routeKm = km;
+  const info = $('#routeInfo');
+  info.hidden = false;
+  info.innerHTML = km ? `🛣️ <b>${km.toFixed(1)} km</b> · about <b>${mins} min</b>` : '🛣️ Straight-line route shown (road route unavailable)';
+  getEstimate();
+}
+
+function payload() {
+  const d = Object.fromEntries(new FormData(form));
+  if (pts.pickup) { d.pickup_lat = pts.pickup.lat; d.pickup_lng = pts.pickup.lng; }
+  if (pts.dropoff) { d.drop_lat = pts.dropoff.lat; d.drop_lng = pts.dropoff.lng; }
+  if (routeKm) d.distance_km = routeKm;
+  return d;
+}
+async function getEstimate() {
+  const r = await post('/estimate', payload()); const x = await r.json();
+  fare.textContent = '₹ ' + x.fare;
+}
+$('#estimate').onclick = async () => {
+  if (!FIELDS.pickup.input.value || !FIELDS.dropoff.input.value) { notice.textContent = 'Enter pickup and drop locations first.'; return; }
+  notice.textContent = '';
+  if (!(await resolveTyped())) return;
+  if (!routeKm) await updateRoute(); else getEstimate();
+};
+
+// If someone typed a place but didn't pick a suggestion, look it up for them.
+async function resolveTyped() {
+  for (const field of ['pickup', 'dropoff']) {
+    if (pts[field]) continue;
+    const q = FIELDS[field].input.value.trim(); if (!q) continue;
+    try {
+      const res = await geocode(q, 1);
+      if (!res.length) throw 0;
+      setPoint(field, +res[0].lat, +res[0].lon, shortName(res[0]));
+    } catch {
+      notice.textContent = `Couldn't find the ${FIELDS[field].label.toLowerCase()} location. Pick a suggestion or tap the map.`;
+      return false;
+    }
+  }
+  return true;
+}
+
+/* ---------- booking + "waiting for captain" ---------- */
+let pollTimer = null, moveTimer = null, captainMarker = null;
+const ACTIVE_KEY = 'activeRideId';
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (!me) { notice.textContent = 'Please log in or create an account to book.'; openAuth('login'); return; }
+  const btn = form.querySelector('button.primary'); btn.disabled = true; notice.textContent = '';
+  try {
+    if (!(await resolveTyped())) return;
+    const r = await post('/book', payload()); const x = await r.json();
+    if (r.status === 401) { me = null; renderAuth(); openAuth('login'); notice.textContent = 'Your session expired. Please log in again.'; return; }
+    if (!r.ok) { notice.textContent = x.error; return; }
+    try { localStorage.setItem(ACTIVE_KEY, x.id); } catch {}
+    const ride = await (await fetch('/ride/' + x.id)).json();
+    startTracking(ride);
+    loadRides();
+  } finally { btn.disabled = false; }
+};
+
+function showTracking(on) {
+  form.hidden = on; $('#tracking').hidden = !on; $('.section-heading .demo').textContent = on ? 'LIVE RIDE' : 'DEMO BOOKING';
+  Object.values(markers).forEach(m => on ? m.dragging.disable() : m.dragging.enable());
+  if (on) $('#tracking').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+function startTracking(ride) {
+  stopTracking();
+  trackedRide = ride.id;
+  if (ride.pickup_lat != null && !pts.pickup) setPoint('pickup', ride.pickup_lat, ride.pickup_lng, ride.pickup, {fit: false});
+  if (ride.drop_lat != null && !pts.dropoff) setPoint('dropoff', ride.drop_lat, ride.drop_lng, ride.dropoff, {fit: false});
+  $('#trackId').textContent = ride.id;
+  $('#sumPickup').textContent = ride.pickup; $('#sumDrop').textContent = ride.dropoff;
+  $('#sumFare').textContent = '₹ ' + Number(ride.fare).toFixed(2); $('#sumCab').textContent = ride.cab;
+  showTracking(true);
+  renderRide(ride);
+  pollTimer = setInterval(async () => {
+    try { renderRide(await (await fetch('/ride/' + trackedRide)).json()); } catch {}
+  }, 3000);
+}
+
+function renderRide(r) {
+  if (r.id !== trackedRide) return;
+  const radar = $('#radar'), cancel = $('#cancelRide'), card = $('#captainCard');
+  if (r.status === 'Waiting for Captain') {
+    $('#trackTitle').textContent = 'Waiting for captain'; $('#trackTitle').classList.add('dots');
+    $('#trackSub').textContent = 'Looking for a captain near your pickup point. This usually takes under a minute.';
+    radar.className = 'radar searching'; card.hidden = true; cancel.hidden = false;
+  } else if (r.status === 'Captain Assigned') {
+    $('#trackTitle').classList.remove('dots');
+    radar.className = 'radar found'; card.hidden = false; cancel.hidden = false;
+    $('#capName').textContent = r.captain; $('#capCar').textContent = `${r.cab} · ${r.plate}`;
+    $('#capAvatar').textContent = (r.captain || '?')[0]; $('#capOtp').textContent = r.otp;
+    $('#trackTitle').textContent = 'Captain is on the way';
+    $('#trackSub').textContent = `${r.captain} accepted your ride. Share the OTP with your captain when they arrive.`;
+    if (!moveTimer && !captainMarker) animateCaptain(r);
+  } else if (r.status === 'Cancelled') {
+    $('#trackTitle').classList.remove('dots');
+    stopTracking(false);
+    radar.className = 'radar'; card.hidden = true; cancel.hidden = true; $('#newRide').hidden = false;
+    $('#trackTitle').textContent = 'Ride cancelled'; $('#trackSub').textContent = 'Your booking was cancelled. You can book another ride anytime.';
+    try { localStorage.removeItem(ACTIVE_KEY); } catch {}
+    loadRides();
+  }
+  if (r.status === 'Captain Assigned') loadRides();
+}
+
+// Demo only: a captain marker drives from ~2 km away to the pickup point.
+function animateCaptain(r) {
+  const p = pts.pickup; if (!p) return;
+  const from = {lat: p.lat + 0.014, lng: p.lng - 0.012}, TOTAL = 40000, t0 = Date.now();
+  captainMarker = L.marker([from.lat, from.lng], {icon: dot('pin-captain', '🚕'), zIndexOffset: 500}).addTo(map);
+  map.fitBounds(L.latLngBounds([from.lat, from.lng], [p.lat, p.lng]).extend(pts.dropoff ? [pts.dropoff.lat, pts.dropoff.lng] : [p.lat, p.lng]), {padding: [40, 40]});
+  moveTimer = setInterval(() => {
+    const t = Math.min(1, (Date.now() - t0) / TOTAL);
+    captainMarker.setLatLng([from.lat + (p.lat - from.lat) * t, from.lng + (p.lng - from.lng) * t]);
+    if (t >= 1) {
+      clearInterval(moveTimer); moveTimer = null;
+      $('#trackTitle').textContent = 'Your captain has arrived';
+      $('#trackSub').textContent = `Tell ${r.captain} your OTP ${r.otp} to start the trip.`;
+    } else {
+      $('#trackSub').textContent = `${r.captain} arrives in about ${Math.max(1, Math.ceil((1 - t) * 4))} min. Share OTP ${r.otp} when they arrive.`;
+    }
+  }, 500);
+}
+
+function stopTracking(clearId = true) {
+  clearInterval(pollTimer); clearInterval(moveTimer); pollTimer = moveTimer = null;
+  if (captainMarker) { map.removeLayer(captainMarker); captainMarker = null; }
+}
+
+$('#cancelRide').onclick = async () => {
+  if (!trackedRide || !confirm('Cancel this ride?')) return;
+  await post(`/ride/${trackedRide}/cancel`);
+  renderRide(await (await fetch('/ride/' + trackedRide)).json());
+};
+
+$('#newRide').onclick = () => {
+  trackedRide = null; $('#newRide').hidden = true;
+  ['pickup', 'dropoff'].forEach(clearPoint);
+  form.reset(); FIELDS.pickup.input.value = FIELDS.dropoff.input.value = '';
+  document.querySelectorAll('.cab').forEach(c => c.classList.toggle('selected', c.querySelector('input').checked));
+  notice.textContent = ''; showTracking(false); setActive('pickup'); renderAuth();
+};
+
+/* ---------- ride history ---------- */
+async function loadRides() {
+  const el = $('#rides');
+  if (!me) { el.innerHTML = '<p>Log in to see your ride history. <a href="#" id="histLogin">Log in</a></p>'; $('#histLogin').onclick = e => { e.preventDefault(); openAuth('login'); }; return; }
+  const r = await fetch('/rides'); if (!r.ok) return;
+  const rows = await r.json();
+  el.innerHTML = rows.length ? rows.map(x => `<div class="ride"><div><b>#${x.id} · ${escapeHtml(x.pickup)} → ${escapeHtml(x.dropoff)}</b><small>${escapeHtml(x.cab)} · ${escapeHtml(x.created)}</small></div><b>₹ ${Number(x.fare).toFixed(2)} <small class="status ${escapeHtml(String(x.status).replace(/\s+/g, '-').toLowerCase())}">${escapeHtml(x.status)}</small></b></div>`).join('')
+                           : '<p>No bookings yet. Your demo rides will appear here.</p>';
+}
+
+// Resume the live-ride screen if the page is refreshed mid-booking.
+async function resumeRide() {
+  try {
+    const id = localStorage.getItem(ACTIVE_KEY); if (!id || !me) return;
+    const r = await fetch('/ride/' + id); if (!r.ok) return localStorage.removeItem(ACTIVE_KEY);
+    const ride = await r.json();
+    if (ride.status === 'Cancelled') return localStorage.removeItem(ACTIVE_KEY);
+    startTracking(ride);
+  } catch {}
+}
+
+// Start-up: find out who is logged in, then load their data.
+(async () => {
+  try { me = (await (await fetch('/me')).json()).user; } catch { me = null; }
+  renderAuth(); loadRides(); resumeRide();
+})();
+
+/* ---------- assistant ---------- */
+$('#chatform').onsubmit = async e => {
+  e.preventDefault();
+  const input = $('#question'), q = input.value, log = $('#chatlog');
+  log.innerHTML += `<p><b>You:</b> ${escapeHtml(q)}</p>`;
+  const r = await post('/assistant', {message: q}), x = await r.json();
+  log.innerHTML += `<p class="bot">${escapeHtml(x.reply)}</p>`;
+  input.value = ''; log.scrollTop = log.scrollHeight;
+};
+
+</script></body></html>
